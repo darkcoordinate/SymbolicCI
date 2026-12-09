@@ -139,7 +139,7 @@ The VQE objective is:
 E(\boldsymbol{\theta}) = \langle \psi_{\text{ref}} | e^{-\sum \theta_k \hat{\tau}_k} H e^{\sum \theta_k \hat{\tau}_k} | \psi_{\text{ref}} \rangle
 ```
 
-In Lean, you would state this as an inner product and prove properties about its differentiability with respect to \(\boldsymbol{\theta}\) (needed for gradient-based optimization, though VQE often uses COBYLA).
+In Lean, you would state this as an inner product and prove properties about its differentiability with respect to $`\boldsymbol{\theta}`$ (needed for gradient-based optimization, though VQE often uses COBYLA).
 
 ---
 
