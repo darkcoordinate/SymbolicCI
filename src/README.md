@@ -135,9 +135,9 @@ def uccAnsatz (params : List ℝ) (exciters : List (FermionOp N)) : FermionOp N 
 
 ### Step 5: Connect to VQE energy evaluation
 The VQE objective is:
-\[
+```math
 E(\boldsymbol{\theta}) = \langle \psi_{\text{ref}} | e^{-\sum \theta_k \hat{\tau}_k} H e^{\sum \theta_k \hat{\tau}_k} | \psi_{\text{ref}} \rangle
-\]
+```
 
 In Lean, you would state this as an inner product and prove properties about its differentiability with respect to \(\boldsymbol{\theta}\) (needed for gradient-based optimization, though VQE often uses COBYLA).
 
@@ -148,7 +148,7 @@ In Lean, you would state this as an inner product and prove properties about its
 ### Must prove (core library contributions)
 | Property | Difficulty | Dependencies |
 |----------|-----------|--------------|
-| Fermionic CAR: \(\{a_i, a_j^\dagger\} = \delta_{ij}\) | Medium | Existing JW formalizations |
+| Fermionic CAR: $`\{a_i, a_j^\dagger\} = \delta_{ij}`$ | Medium | Existing JW formalizations |
 | Anti-Hermiticity of \(\hat{\tau}\) | Easy | CAR + adjoint properties |
 | Nilpotency of \(\hat{\tau}\) | Medium | CAR + occupation structure |
 | Action on Slater determinants | Medium | Define determinants first |
