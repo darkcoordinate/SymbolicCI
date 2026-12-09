@@ -44,9 +44,9 @@ For a double excitation:
 \]
 
 The **anti-Hermitian** generator used in unitary coupled cluster is:
-\[
+$$
 \hat{\tau}_{ia} = \hat{T}_{ia} - \hat{T}_{ia}^\dagger = a_a^\dagger a_i - a_i^\dagger a_a
-\]
+$$
 
 The UCC ansatz is:
 \[
