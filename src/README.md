@@ -39,22 +39,22 @@ For a single excitation from occupied orbital \(i\) to virtual orbital \(a\):
 where \(a^\dagger\) and \(a\) are fermionic creation and annihilation operators satisfying \(\{a_p, a_q^\dagger\} = \delta_{pq}\).
 
 For a double excitation:
-\[
+```math
 \hat{T}_{ijab} = a_a^\dagger a_b^\dagger a_j a_i
-\]
+```
 
 The **anti-Hermitian** generator used in unitary coupled cluster is:
-$$
+```math
 \hat{\tau}_{ia} = \hat{T}_{ia} - \hat{T}_{ia}^\dagger = a_a^\dagger a_i - a_i^\dagger a_a
-$$
+```
 
 The UCC ansatz is:
-\[
+```math
 |\psi(\boldsymbol{\theta})\rangle = e^{\sum_k \theta_k \hat{\tau}_k} |\psi_{\text{ref}}\rangle
-\]
+```
 
 ### Key algebraic properties to prove
-1. **Nilpotency**: \(\hat{\tau}_{ia}^3 = \hat{\tau}_{ia}\) (for single excitations, due to the two-level structure after projection into the relevant subspace)
+1. **Nilpotency**: $`\hat{\tau}_{ia}^3 = \hat{\tau}_{ia}`$ (for single excitations, due to the two-level structure after projection into the relevant subspace)
 2. **Anti-Hermiticity**: \(\hat{\tau}^\dagger = -\hat{\tau}\)
 3. **Fermionic anticommutation** of the underlying \(a, a^\dagger\)
 4. **Excitation operator action on determinants**: \(\hat{T}_{ia} |\Phi_{\text{ref}}\rangle = |\Phi_i^a\rangle\) (when \(i\) is occupied and \(a\) is virtual)
