@@ -149,10 +149,10 @@ In Lean, you would state this as an inner product and prove properties about its
 | Property | Difficulty | Dependencies |
 |----------|-----------|--------------|
 | Fermionic CAR: $`\{a_i, a_j^\dagger\} = \delta_{ij}`$ | Medium | Existing JW formalizations |
-| Anti-Hermiticity of \(\hat{\tau}\) | Easy | CAR + adjoint properties |
-| Nilpotency of \(\hat{\tau}\) | Medium | CAR + occupation structure |
+| Anti-Hermiticity of $`\hat{\tau}`$ | Easy | CAR + adjoint properties |
+| Nilpotency of $`\hat{\tau}`$ | Medium | CAR + occupation structure |
 | Action on Slater determinants | Medium | Define determinants first |
-| Exponential unitarity: \(e^{i\theta \hat{\tau}}\) is unitary when \(\hat{\tau}\) is Hermitian (or \(e^{\theta \hat{\tau}}\) is unitary when \(\hat{\tau}\) is anti-Hermitian) | Medium | Mathlib's `NormedSpace.exp` properties |
+| Exponential unitarity: $`e^{i\theta \hat{\tau}}`$ is unitary when $`\hat{\tau}`$ is Hermitian (or $`e^{\theta \hat{\tau}}`$ is unitary when $`\hat{\tau}`$ is anti-Hermitian) | Medium | Mathlib's `NormedSpace.exp` properties |
 
 ### Can assume / import
 - Hilbert space completeness (Mathlib `CompleteSpace`)
