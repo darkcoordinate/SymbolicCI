@@ -33,9 +33,9 @@ Mathlib has `NormedAddCommGroup`, `CompleteSpace`, and `InnerProductSpace` typec
 
 ### Electron excitation operator (fermionic)
 For a single excitation from occupied orbital \(i\) to virtual orbital \(a\):
-\[
+```math
 \hat{T}_{ia} = a_a^\dagger a_i
-\]
+```
 where \(a^\dagger\) and \(a\) are fermionic creation and annihilation operators satisfying \(\{a_p, a_q^\dagger\} = \delta_{pq}\).
 
 For a double excitation:
