@@ -164,9 +164,9 @@ In Lean, you would state this as an inner product and prove properties about its
 
 ## 5. Practical Recommendations
 
-**Start small.** Formalize the single excitation operator for a 2-orbital system (one occupied, one virtual) first. Prove all properties explicitly by `decide` or `native_decide` on the 4-dimensional Fock space. This validates your definitions before generalizing to \(N\) orbitals.
+**Start small.** Formalize the single excitation operator for a 2-orbital system (one occupied, one virtual) first. Prove all properties explicitly by `decide` or `native_decide` on the 4-dimensional Fock space. This validates your definitions before generalizing to $`N`$ orbitals.
 
-**Leverage `native_decide` for finite checks.** Quantum4Lean uses `native_decide` extensively for Clifford circuit equivalence and proves 8 theorems with it. For small \(N\) (e.g., 4–6 spin orbitals), you can verify algebraic identities computationally as a stepping stone before writing general proofs.
+**Leverage `native_decide` for finite checks.** Quantum4Lean uses `native_decide` extensively for Clifford circuit equivalence and proves 8 theorems with it. For small $`N`$ (e.g., 4–6 spin orbitals), you can verify algebraic identities computationally as a stepping stone before writing general proofs.
 
 **Coordinate with existing repos.** The `trureturing` repository has working Jordan-Wigner code. If its license permits, fork and extend it rather than redefining fermionic operators. Quantum4Lean is on Reservoir and may accept contributions.
 
