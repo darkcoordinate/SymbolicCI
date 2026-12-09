@@ -55,9 +55,9 @@ The UCC ansatz is:
 
 ### Key algebraic properties to prove
 1. **Nilpotency**: $`\hat{\tau}_{ia}^3 = \hat{\tau}_{ia}`$ (for single excitations, due to the two-level structure after projection into the relevant subspace)
-2. **Anti-Hermiticity**: \(\hat{\tau}^\dagger = -\hat{\tau}\)
-3. **Fermionic anticommutation** of the underlying \(a, a^\dagger\)
-4. **Excitation operator action on determinants**: \(\hat{T}_{ia} |\Phi_{\text{ref}}\rangle = |\Phi_i^a\rangle\) (when \(i\) is occupied and \(a\) is virtual)
+2. **Anti-Hermiticity**: $`\hat{\tau}^\dagger = -\hat{\tau}`$
+3. **Fermionic anticommutation** of the underlying $`a, a^\dagger`$
+4. **Excitation operator action on determinants**: $`\hat{T}_{ia} |\Phi_{\text{ref}}\rangle = |\Phi_i^a\rangle`$ (when $`i`$ is occupied and $`a`$ is virtual)
 5. **Commutation relations** between different excitation operators (needed for Trotterization error analysis)
 
 ---
