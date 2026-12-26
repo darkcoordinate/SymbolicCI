@@ -1,0 +1,410 @@
+\documentclass[10pt]{article}
+
+% Lean 4 syntax reference — 16:9 landscape poster
+% Compile with: xelatex lean4-cheat-sheet.tex
+\usepackage[
+  paperwidth=16in,
+  paperheight=9in,
+  margin=0.28in
+]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\IfFontExistsTF{DejaVu Sans Mono}{
+  \setmonofont{DejaVu Sans Mono}
+}{
+  \IfFontExistsTF{Liberation Mono}{
+    \setmonofont{Liberation Mono}
+  }{
+    \setmonofont{FreeMono}
+  }
+}
+\renewcommand{\familydefault}{\ttdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{0.13in}
+\setlist{nosep,leftmargin=1.1em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+
+% Restrained blue / blue-grey palette
+\definecolor{navy}{HTML}{183653}
+\definecolor{blue}{HTML}{315F87}
+\definecolor{midblue}{HTML}{5F83A3}
+\definecolor{pale}{HTML}{EEF3F7}
+\definecolor{paler}{HTML}{F7F9FB}
+\definecolor{line}{HTML}{B8C8D6}
+\definecolor{ink}{HTML}{23394D}
+\definecolor{muted}{HTML}{526A7F}
+\definecolor{codeblue}{HTML}{174F83}
+
+\pagecolor{white}
+\color{ink}
+\setlength{\fboxsep}{3pt}
+
+\newtcbox{\kw}{on line, colback=pale, colframe=line, boxrule=0.35pt,
+  arc=1pt, left=2pt,right=2pt,top=1pt,bottom=1pt}
+\newcommand{\code}[1]{\leavevmode{\color{codeblue}\texttt{#1}}}
+\newcommand{\hint}[1]{{\color{muted}\footnotesize #1}}
+\newcommand{\sectiontitle}[1]{\textcolor{navy}{\bfseries #1}}
+\newtcolorbox{panel}[1]{
+  enhanced,
+  colback=white,
+  colframe=line,
+  colbacktitle=navy,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  fontupper=\raggedright,
+  title={#1},
+  boxrule=0.65pt,
+  arc=1.5mm,
+  left=5pt,right=5pt,top=4pt,bottom=4pt,
+  before skip=3pt, after skip=3pt,
+  borderline south={0.4pt}{0pt}{line}
+}
+\newcommand{\entry}[2]{\code{#1} & #2\\}
+\newcommand{\smallgap}{\par\vspace{3pt}}
+
+\begin{document}
+\begin{center}
+  {\fontsize{25}{28}\selectfont\bfseries\color{navy} LEAN 4 \quad|\quad SYNTAX CHEAT SHEET}\\[3pt]
+  {\small\color{muted} TYPES \quad LOGIC \quad QUANTIFIERS \quad PROOFS \quad TACTICS}
+\end{center}
+\vspace{-4pt}
+{\color{blue}\hrule height 1.2pt}
+\vspace{4pt}
+
+\begin{multicols}{4}
+\begin{panel}{01 \quad BASIC TERMS \& NOTATION}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X}
+\entry{Nat}{natural numbers: $0,1,2,\ldots$}
+\entry{Int}{integers}
+\entry{Rat}{rational numbers}
+\entry{Real}{real numbers}
+\entry{Bool}{Boolean values}
+\entry{String}{text strings}
+\entry{Prop}{type of propositions}
+\entry{Type}{universe of data types}
+\entry{true / false}{Boolean values}
+\entry{True / False}{logical truth / falsity}
+\entry{:=}{definition assignment}
+\entry{(x : \(\alpha\))}{explicit parameter}
+\entry{\{x : \(\alpha\)\}}{implicit parameter}
+\entry{[C \(\alpha\)]}{typeclass instance}
+\end{tabularx}
+\smallgap
+\hint{Lean distinguishes propositions (\texttt{Prop}) from Boolean expressions (\texttt{Bool}).}
+\end{panel}
+
+\begin{panel}{02 \quad DEFINITIONS \& DECLARATIONS}
+\code{def double (n : Nat) : Nat := 2*n}\\
+\code{abbrev Name := ExistingType}\\
+\code{theorem t : P := proofTerm}\\
+\code{example : 2+2=4 := by omega}\\
+\code{variable (x : Nat)}\\
+\code{\#check expression}\\
+\code{\#eval expression}\\
+\code{\#print declaration}\\
+\code{namespace MyNamespace}\\
+\code{end MyNamespace}\\
+\code{import Mathlib}
+\smallgap
+\hint{\texttt{def} creates a definition; \texttt{theorem} creates a proof declaration; \texttt{example} is anonymous.}
+\end{panel}
+
+\begin{panel}{03 \quad LOGICAL CONNECTIVES}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}X}
+\entry{P \(\land\) Q}{AND: both hold}
+\entry{P \(\lor\) Q}{OR: at least one holds}
+\entry{\(\neg\) P}{NOT: P is false}
+\entry{P \(\to\) Q}{implication: P implies Q}
+\entry{P \(\leftrightarrow\) Q}{iff: both directions}
+\entry{True}{always provable}
+\entry{False}{no proof exists}
+\entry{a = b}{equality}
+\entry{a \(\ne\) b}{inequality}
+\entry{a < b}{strict less-than}
+\entry{a \(\le\) b}{less-than or equal}
+\end{tabularx}
+\smallgap
+\textbf{Key proof constructors}\\
+\code{And.intro hp hq} \hint{build P \(\land\) Q}\\
+\code{Or.inl hp} \hint{prove left side}\\
+\code{Or.inr hq} \hint{prove right side}\\
+\code{Iff.intro h₁ h₂} \hint{prove both directions}\\
+\code{False.elim hFalse} \hint{derive any target from False}
+\end{panel}
+
+\begin{panel}{04 \quad QUANTIFIERS \& BINDERS}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}X}
+\entry{\(\forall\) x : \(\alpha\), P x}{for every x, P x}
+\entry{\(\exists\) x : \(\alpha\), P x}{there is an x with P x}
+\entry{\(\forall\) x, P x}{type inferred}
+\entry{\(\exists\) x, P x}{type inferred}
+\entry{\(\forall\) x \(\in\) s, P x}{for all x in s}
+\entry{\(\exists\) x \(\in\) s, P x}{some x in s}
+\entry{(x : \(\alpha\))}{explicit binder}
+\entry{\{x : \(\alpha\)\}}{implicit binder}
+\entry{\(\langle\langle\)x : \(\alpha\)\(\rangle\rangle\)}{strict implicit binder}
+\end{tabularx}
+\smallgap
+\textbf{Reading quantifiers}\\
+\code{\(\forall\) x, P x \(\to\) Q x}\\
+For each x, if P x then Q x.\\
+\code{\(\exists\) n : Nat, n > 10}\\
+There exists a natural number greater than 10.\\
+\code{\(\forall\) x \(\in\) s, P x}\\
+Notation for \(\forall\) x, x \(\in\) s \(\to\) P x.
+\end{panel}
+
+\begin{panel}{05 \quad CONNECTIVES: PROOF SHAPES}
+\textbf{Conjunction}\\
+\code{example : P \(\land\) Q := by}\\
+\code{  constructor}\\
+\code{  \(\cdot\) exact hp}\\
+\code{  \(\cdot\) exact hq}
+\smallgap
+\textbf{Disjunction}\\
+\code{example : P \(\lor\) Q := by}\\
+\code{  left}\\
+\code{  exact hp}
+\smallgap
+\textbf{Implication}\\
+\code{example : P \(\to\) Q := by}\\
+\code{  intro hP}\\
+\code{  exact ...}
+\smallgap
+\textbf{Negation}\\
+\code{example : \(\neg\) P := by}\\
+\code{  intro hP}\\
+\code{  ...}
+\smallgap
+\textbf{Biconditional}\\
+\code{example : P \(\leftrightarrow\) Q := by}\\
+\code{  constructor}\\
+\code{  \(\cdot\) intro hP; ...}\\
+\code{  \(\cdot\) intro hQ; ...}
+\end{panel}
+
+\begin{panel}{06 \quad QUANTIFIER PROOF SHAPES}
+\textbf{Universal: introduce an arbitrary x}\\
+\code{theorem allP : \(\forall\) x, P x := by}\\
+\code{  intro x}\\
+\code{  ...}
+\smallgap
+\textbf{Existential: provide a witness}\\
+\code{theorem someP : \(\exists\) x, P x := by}\\
+\code{  refine \(\langle\)witness, ?\_\(\rangle\)}\\
+\code{  ...}
+\smallgap
+\textbf{Use an existential hypothesis}\\
+\code{rcases h with \(\langle\)x, hx\(\rangle\)}\\
+\hint{Extract witness x and proof hx.}
+\smallgap
+\textbf{Use a universal hypothesis}\\
+\code{have hx := h a}\\
+\hint{Apply h : \(\forall\) x, P x to a.}
+\smallgap
+\textbf{Negated quantifiers}\\
+\code{\(\neg\)(\(\forall\) x, P x)} is equivalent to\\
+\code{\(\exists\) x, \(\neg\) P x} (classically).\\
+\code{\(\neg\)(\(\exists\) x, P x)} is equivalent to\\
+\code{\(\forall\) x, \(\neg\) P x}.
+\end{panel}
+
+\begin{panel}{07 \quad CORE TACTICS}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}X}
+\entry{intro h}{introduce assumption}
+\entry{intros}{introduce binders}
+\entry{exact h}{close goal with term}
+\entry{assumption}{find matching hypothesis}
+\entry{apply h}{apply theorem / hypothesis}
+\entry{refine t}{set partial proof term}
+\entry{constructor}{apply goal constructor}
+\entry{left / right}{choose OR branch}
+\entry{cases h}{split by constructors}
+\entry{rcases h with \(\langle\)a,b\(\rangle\)}{destructure}
+\entry{obtain \(\langle\)x,hx\(\rangle\) := h}{extract witness}
+\entry{have h : P := by ...}{add local lemma}
+\entry{let x := t}{name a local value}
+\entry{subst x}{replace using equality}
+\entry{contradiction}{close contradictory goal}
+\entry{exfalso}{change target to False}
+\end{tabularx}
+\end{panel}
+
+\begin{panel}{08 \quad REWRITING \& SIMPLIFICATION}
+\code{rw [h]} \hint{rewrite using equality h}\\
+\code{rw [← h]} \hint{rewrite in reverse}\\
+\code{rw [h] at hx} \hint{rewrite in hypothesis}\\
+\code{simp} \hint{simplify using simp lemmas}\\
+\code{simp [f, h]} \hint{unfold / use named facts}\\
+\code{simp at h} \hint{simplify a hypothesis}\\
+\code{simpa} \hint{simplify both sides, then close}\\
+\code{dsimp [f]} \hint{definitionally simplify}\\
+\code{change target} \hint{replace by definitionally equal goal}\\
+\code{norm\_num} \hint{normalize numeric expressions}\\
+\code{push\_neg} \hint{push negation through logic}\\
+\code{ring\_nf} \hint{normalize polynomial expressions}
+\end{panel}
+
+\begin{panel}{09 \quad ARITHMETIC \& DECISION TACTICS}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}X}
+\entry{rfl}{reflexivity / definitional equality}
+\entry{omega}{linear arithmetic over Nat / Int}
+\entry{norm\_num}{closed numeric facts}
+\entry{linarith}{linear arithmetic over ordered fields}
+\entry{nlinarith}{nonlinear polynomial inequalities}
+\entry{ring}{commutative semiring identities}
+\entry{ring\_nf}{normalize ring expressions}
+\entry{positivity}{prove positivity goals}
+\entry{decide}{compute decidable propositions}
+\entry{aesop}{general proof search}
+\entry{tauto}{propositional logic}
+\entry{exact?}{suggest a matching theorem}
+\entry{apply?}{search for applicable theorem}
+\end{tabularx}
+\smallgap
+\hint{\texttt{omega} handles linear Presburger arithmetic; it does not solve arbitrary nonlinear goals. \texttt{rfl} closes goals that reduce to reflexivity by computation/definition.}
+\end{panel}
+
+\begin{panel}{10 \quad INDUCTION \& CASE ANALYSIS}
+\textbf{Natural-number induction}\\
+\code{theorem prop (n : Nat) : P n := by}\\
+\code{  induction n with}\\
+\code{  | zero => ...}\\
+\code{  | succ n ih => ...}
+\smallgap
+\textbf{Case split}\\
+\code{cases n with}\\
+\code{ | zero => ...}\\
+\code{ | succ n => ...}
+\smallgap
+\textbf{Case analysis on a hypothesis}\\
+\code{cases h with}\\
+\code{ | inl hp => ...}\\
+\code{ | inr hq => ...}
+\smallgap
+\textbf{Generalize before induction}\\
+\code{induction n generalizing x with ...}
+\end{panel}
+
+\begin{panel}{11 \quad FUNCTIONS \& CONTROL FLOW}
+\code{def square (n : Nat) := n*n}\\
+\code{fun x => x + 1} \hint{anonymous function}\\
+\code{(fun x => x+1) 4}\\
+\code{f a b} \hint{function application}\\
+\code{if h : p then t else e}\\
+\code{match x with}\\
+\code{ | 0 => ...}\\
+\code{ | n+1 => ...}\\
+\code{let x := value; body}\\
+\code{do}\\
+\code{  let x ← action}\\
+\code{  pure x}
+\end{panel}
+
+\begin{panel}{12 \quad INDUCTIVE TYPES \& STRUCTURES}
+\code{inductive Color where}\\
+\code{ | red | green | blue}
+\smallgap
+\code{inductive Tree (\(\alpha\) : Type) where}\\
+\code{ | leaf : Tree \(\alpha\)}\\
+\code{ | node : \(\alpha\) → Tree \(\alpha\) → Tree \(\alpha\) → Tree \(\alpha\)}
+\smallgap
+\code{structure Point where}\\
+\code{ x : Int}\\
+\code{ y : Int}
+\smallgap
+\code{def p : Point := \{ x := 2, y := 3 \}}\\
+\code{p.x} \hint{field projection}\\
+\code{\{p with x := 5\}} \hint{update field}
+\end{panel}
+
+\begin{panel}{13 \quad LISTS, SETS \& COLLECTIONS}
+\code{[1, 2, 3]} \hint{list literal}\\
+\code{[] : List Nat}\\
+\code{x :: xs} \hint{cons}\\
+\code{xs ++ ys} \hint{append}\\
+\code{xs.length}\\
+\code{xs.map f}\\
+\code{xs.filter p}\\
+\code{xs.foldl f init}\\
+\code{x \(\in\) s} \hint{membership}\\
+\code{s \(\subseteq\) t} \hint{subset}\\
+\code{Set Nat} \hint{set of naturals}
+\smallgap
+\hint{For lists, use \texttt{simp}, \texttt{cases}, and induction. For sets, membership goals often reduce to predicates.}
+\end{panel}
+
+\begin{panel}{14 \quad USEFUL PROOF PATTERNS}
+\code{by}\\
+\code{  intro h}\\
+\code{  have h' : Q := by ...}\\
+\code{  rw [some\_equality]}\\
+\code{  simp [definition]}\\
+\code{  omega}
+\smallgap
+\textbf{Goal placeholders}\\
+\code{?\_} \hint{ask Lean to create a subgoal}\\
+\code{show P from proof} \hint{state expected type}\\
+\code{calc}\\
+\code{  a = b := by ...}\\
+\code{  \_ = c := by ...}
+\smallgap
+\textbf{Multiple goals}\\
+\code{all\_goals tactic}\\
+\code{case name => ...}\\
+\code{\(\cdot\) tactic} \hint{focus one goal}
+\end{panel}
+
+\begin{panel}{15 \quad ATTRIBUTES, SCOPES \& OPTIONS}
+\code{@[simp] theorem ...}\\
+\code{@[ext] theorem ...}\\
+\code{@[instance] def ...}\\
+\code{open Namespace}\\
+\code{open scoped BigOperators}\\
+\code{namespace N ... end N}\\
+\code{section ... end ...}\\
+\code{set\_option pp.universes true}\\
+\code{set\_option maxRecDepth 10000}
+\smallgap
+\hint{\texttt{@[simp]} registers a rewrite rule for simplification. Use attributes carefully: poorly chosen simp rules can cause loops or unexpected rewrites.}
+\end{panel}
+
+\begin{panel}{16 \quad QUICK DEBUGGING}
+\code{\#check term} \hint{show inferred type}\\
+\code{\#eval term} \hint{evaluate executable term}\\
+\code{\#print name} \hint{print declaration}\\
+\code{set\_option pp.all true} \hint{show more elaborated details}\\
+\code{set\_option trace.Meta.synthInstance true} \hint{trace typeclass search}
+\smallgap
+\textbf{When a proof fails}\\
+\begin{itemize}
+  \item Check the exact goal and local hypotheses.
+  \item Use \texttt{\#check} on unfamiliar expressions.
+  \item Try \texttt{simp?}, \texttt{exact?}, or \texttt{apply?}.
+  \item Split conjunctions / disjunctions with constructors or cases.
+  \item For arithmetic, choose \texttt{omega}, \texttt{linarith}, or \texttt{nlinarith} appropriately.
+\end{itemize}
+\end{panel}
+\end{multicols}
+
+\vfill
+{\color{line}\hrule}
+\vspace{2pt}
+{\tiny\color{muted}
+REFERENCE NOTE: Lean syntax and available tactics can depend on imported modules (especially Mathlib).
+This sheet assumes a typical Lean 4 + Mathlib environment. Quantifier notation and Unicode symbols are shown
+for readability; ASCII alternatives are available for many symbols via Lean's input system.
+}
+\end{document}
